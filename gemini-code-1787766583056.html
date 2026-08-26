@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة المتوكل للتصدير والنقل الدولي</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', Tahoma, sans-serif;
+        }
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* شريط التواصل العلوي */
+        .top-bar {
+            background-color: #000;
+            color: #d4af37;
+            padding: 8px 20px;
+            text-align: center;
+            font-size: 14px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        .top-bar span {
+            color: #fff;
+        }
+        .top-bar a {
+            color: #d4af37;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .top-bar a:hover {
+            text-decoration: underline;
+        }
+        .whatsapp-top {
+            color: #25d366 !important;
+            font-weight: bold;
+        }
+        /* الهيدر وعنوان الشركة */
+        header {
+            background-color: #111;
+            color: #d4af37;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #d4af37;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo-area h1 {
+            font-size: 24px;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #d4af37;
+        }
+        /* القسم الرئيسي (الترحيب والمدير) */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('hero-bg.jpg') center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .hero h2 {
+            font-size: 36px;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 10px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .manager-info {
+            background: rgba(212, 175, 55, 0.1);
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+            border: 1px solid #d4af37;
+            margin-top: 15px;
+            font-size: 16px;
+            color: #d4af37;
+        }
+        /* نبذة عن الشركة */
+        .about-section {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .about-section h3 {
+            color: #111;
+            font-size: 24px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        .about-section p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        /* نموذج طلب النقل */
+        .order-section {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .order-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #111;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+        }
+        fieldset {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            background: #fafafa;
+        }
+        legend {
+            font-weight: bold;
+            color: #b8860b;
+            padding: 0 10px;
+            font-size: 18px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #444;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #d4af37;
+            outline: none;
+        }
+        .submit-btn {
+            background-color: #111;
+            color: #d4af37;
+            padding: 15px;
+            border: none;
+            width: 100%;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            background-color: #333;
+        }
+        /* زر الواتساب العائم */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background-color: #25d366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .whatsapp-float:hover {
+            background-color: #20ba5a;
+            transform: scale(1.1);
+        }
+        /* الفوتر */
+        footer {
+            background-color: #111;
+            color: #fff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            border-top: 3px solid #d4af37;
+        }
+        .footer-phones, .footer-whatsapp, .footer-location {
+            margin: 15px 0;
+            color: #d4af37;
+            font-size: 16px;
+        }
+        .footer-phones span, .footer-location a {
+            color: #fff;
+            text-decoration: none;
+        }
+        .footer-whatsapp a {
+            color: #25d366;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .footer-whatsapp a:hover {
+            text-decoration: underline;
+        }
+        .footer-location a:hover {
+            color: #d4af37;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- زر الواتساب العائم -->
+    <a href="https://wa.me/201010106554" class="whatsapp-float" target="_blank" title="تواصل عبر الواتساب">
+        💬
+    </a>
+
+    <!-- الشريط العلوي للتواصل -->
+    <div class="top-bar">
+        <div>
+            <span>خدمة العملاء:</span>
+            <a href="tel:01010106554">01010106554</a> - 
+            <a href="tel:01553691010">01553691010</a> - 
+            <a href="tel:01110106973">01110106973</a>
+        </div>
+        <div>
+            <span class="whatsapp-top">💬 واتساب فقط:</span>
+            <a href="https://wa.me/201010106554" target="_blank" class="whatsapp-top">+20 10 10106554</a>
+        </div>
+        <div>
+            <span>📍 عنوان الشركة:</span>
+            <a href="https://maps.app.goo.gl/MA81L7wHz5PYZMQV8" target="_blank">موقعنا على الخريطة</a>
+        </div>
+    </div>
+
+    <!-- الهيدر واسم المتوكل فقط -->
+    <header>
+        <div class="logo-area">
+            <h1>المتوكل</h1>
+        </div>
+        <nav>
+            <a href="#">الرئيسية</a>
+            <a href="#about">من نحن</a>
+            <a href="#order">طلب نقل</a>
+            <a href="https://maps.app.goo.gl/MA81L7wHz5PYZMQV8" target="_blank">موقعنا</a>
+        </nav>
+    </header>
+
+    <!-- واجهة الترحيب وإدارة المدير -->
+    <section class="hero">
+        <h2>رائدة التصدير والنقل الدولي</h2>
+        <p>نقدم أفضل خدمات الشحن وتصدير البضائع بأمان وسرعة فائقة لكافة الوجهات مع تخصيص تام لخدمات النقل البري.</p>
+        <div class="manager-info">
+            <strong>المدير العام:</strong> السيد بدوي
+        </div>
+    </section>
+
+    <!-- نبذة تعريفية وخدمة النقل البري -->
+    <section id="about" class="about-section">
+        <h3>نبذة عن شركة المتوكل</h3>
+        <p>
+            تعد <strong>شركة المتوكل للتصدير والنقل الدولي</strong> واحدة من الشركات الرائدة في قطاع الشحن وتداول البضائع[cite: 1]. 
+            نحن نتميز بتقديم حلول متكاملة تضمن وصول شحناتكم وبضائعكم بأقصى درجات الأمان والسرعة. 
+            كما نركز بشكل خاص على خدمات <strong>النقل البري</strong> الآمن والمنتظم لتغطية كافة الاحتياجات اللوجستية بكفاءة عالية وإشراف مباشر من الإدارة.
+        </p>
+    </section>
+
+    <!-- نموذج طلب النقل المربوط بإيميلك -->
+    <div id="order" class="order-section">
+        <h2>نموذج طلب نقل بضاعة</h2>
+        <form action="https://formspree.io/f/xrpgzbey" method="POST">
+            
+            <!-- بيانات الراسل -->
+            <fieldset>
+                <legend>بيانات الراسل</legend>
+                <div class="form-group">
+                    <label>اسم الراسل:</label>
+                    <input type="text" name="sender_name" required placeholder="أدخل اسم الراسل الثلاثي">
+                </div>
+                <div class="form-group">
+                    <label>رقم هاتف الراسل:</label>
+                    <input type="tel" name="sender_phone" required placeholder="01xxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>مكان الاستلام (العنوان بالتفصيل):</label>
+                    <input type="text" name="sender_address" required placeholder="المحافظة، المدينة، الشارع">
+                </div>
+            </fieldset>
+
+            <!-- بيانات المرسل إليه -->
+            <fieldset>
+                <legend>بيانات المرسل إليه</legend>
+                <div class="form-group">
+                    <label>اسم المرسل إليه:</label>
+                    <input type="text" name="receiver_name" required placeholder="أدخل اسم المستلم">
+                </div>
+                <div class="form-group">
+                    <label>رقم هاتف المرسل إليه:</label>
+                    <input type="tel" name="receiver_phone" required placeholder="01xxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>مكان الوصول (عنوان التسليم):</label>
+                    <input type="text" name="receiver_address" required placeholder="المدينة أو الدولة الوجهة">
+                </div>
+            </fieldset>
+
+            <!-- تفاصيل البضاعة -->
+            <div class="form-group">
+                <label style="font-weight: bold; color: #111;">تفاصيل ووصف البضاعة:</label>
+                <textarea name="cargo_details" rows="4" placeholder="اكتب نوع البضاعة، الوزن التقديري، وأي تعليمات خاصة بالنقل البري..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">تأكيد وإرسال طلب النقل</button>
+        </form>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <p><strong>شركة المتوكل للتصدير والنقل الدولي</strong></p>
+        <div class="footer-phones">
+            للتواصل والدعم الفني: 
+            <span>01010106554</span> | 
+            <span>01553691010</span> | 
+            <span>01110106973</span>
+        </div>
+        <div class="footer-whatsapp">
+            مراسلة الواتساب مباشرة: 
+            <a href="https://wa.me/201010106554" target="_blank">+20 10 10106554</a>
+        </div>
+        <div class="footer-location">
+            عنوان المقر الرئيسي: <a href="https://maps.app.goo.gl/MA81L7wHz5PYZMQV8" target="_blank">اضغط هنا لفتح الموقع على خرائط جوجل</a>
+        </div>
+        <p style="font-size: 14px; color: #aaa; margin-top: 10px;">جميع حقوق الملكية محفوظة © | إشراف العام: السيد بدوي</p>
+    </footer>
+
+</body>
+</html>
